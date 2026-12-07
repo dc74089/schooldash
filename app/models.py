@@ -20,6 +20,8 @@ schedules = (
     ("F", "F Schedule"),
     ("G", "G Schedule"),
     ("H", "H Schedule"),
+    ("ms_exams", "MS Exams"),
+    ("us_exams", "US Exams"),
     ("special", "Other"),
 )
 

@@ -237,6 +237,18 @@ us_H = transform((
     ("PT", "14:50", "15:35"),
 ))
 
+ms_exams = transform((
+    ("Exam", "8:10", "9:40"),
+    ("Fling", "9:40", "10:40"),
+    ("Exam", "10:40", "12:10"),
+))
+
+us_exams = transform((
+    ("Exam", "8:30", "10:00"),
+    ("Break", "10:00", "11:00"),
+    ("Exam", "11:00", "12:30"),
+))
+
 
 def get_bell_schedule(grade):
     if grade:
@@ -277,6 +289,10 @@ def get_bell_schedule(grade):
             return us_G
         elif override.schedule == "H":
             return us_H
+        elif override.schedule == "ms_exams":
+            return ms_exams
+        elif override.schedule == "us_exams":
+            return us_exams
         else:
             return None
     else:
@@ -348,6 +364,10 @@ def get_schedule_name(grade):
             return "Schedule G"
         elif override.schedule == "H":
             return "Schedule H"
+        elif override.schedule == "ms_exams":
+            return "MS Exams"
+        elif override.schedule == "us_exams":
+            return "US Exams"
         else:
             return None
     else:

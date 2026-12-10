@@ -250,11 +250,48 @@ us_exams = transform((
 ))
 
 
+sixth_A = transform((
+    ("HR", "8:00", "8:05"),
+    ("1", "8:08", "8:55"),
+    ("2", "8:58", "9:45"),
+    ("Enrich A", "9:50", "10:30"),
+    ("Fling", "10:35", "10:55"),
+    ("5", "11:00", "11:47"),
+    ("Transition", "11:50", "11:55"),
+    ("Lunch", "12:00", "12:25"),
+    ("Enrich B", "12:30", "13:10"),
+    ("8", "13:15", "14:02"),
+    ("9", "14:05", "14:52"),
+    ("Closing Circle", "14:55", "15:10"),
+))
+
+sixth_B = transform((
+    ("HR", "8:00", "8:05"),
+    ("Advisory", "8:05", "9:06"),
+    ("1", "9:09", "9:45"),
+    ("Enrich A", "9:50", "10:30"),
+    ("Fling", "10:30", "10:50"),
+    ("2", "10:55", "11:31"),
+    ("HR / Mentors", "11:34", "11:55"),
+    ("Lunch", "12:00", "12:25"),
+    ("Enrich B", "12:30", "13:10"),
+    ("5", "13:15", "13:51"),
+    ("8", "13:54", "14:30"),
+    ("9", "14:33", "15:09"),
+))
+
+
+def school_for_grade(grade):
+    if grade == 6:
+        return "6"
+    return "MS" if grade in (7, 8) else "US"
+
+
 def get_bell_schedule(grade):
     if grade:
         grade = int(grade)
 
-    school = "MS" if grade in (7, 8) else "US"
+    school = school_for_grade(grade)
 
     soq = ScheduleOverride.objects.filter(school=school, date=timezone.now().astimezone(settings.EST).date())
 
@@ -293,12 +330,18 @@ def get_bell_schedule(grade):
             return ms_exams
         elif override.schedule == "us_exams":
             return us_exams
+        elif override.schedule == "6th_A":
+            return sixth_A
+        elif override.schedule == "6th_B":
+            return sixth_B
         else:
             return None
     else:
         today = timezone.now().astimezone(settings.EST).date()
 
-        if school == "MS":
+        if school == "6":
+            return sixth_A if today.weekday() < 5 else None
+        elif school == "MS":
             if today.weekday() in (0, 1, 4):
                 return normal_8 if grade == 8 else normal_7
             elif today.weekday() == 2:
@@ -329,7 +372,7 @@ def get_schedule_name(grade):
     if grade:
         grade = int(grade)
 
-    school = "MS" if grade in (7, 8) else "US"
+    school = school_for_grade(grade)
 
     soq = ScheduleOverride.objects.filter(school=school, date=timezone.now().astimezone(settings.EST).date())
 
@@ -368,12 +411,18 @@ def get_schedule_name(grade):
             return "MS Exams"
         elif override.schedule == "us_exams":
             return "US Exams"
+        elif override.schedule == "6th_A":
+            return "Schedule A"
+        elif override.schedule == "6th_B":
+            return "Schedule B"
         else:
             return None
     else:
         today = timezone.now().astimezone(settings.EST).date()
 
-        if school == "MS":
+        if school == "6":
+            return "Schedule A" if today.weekday() < 5 else None
+        elif school == "MS":
             if today.weekday() in (0, 1, 4):
                 return "M/T/F Schedule -- All Classes"
             elif today.weekday() == 2:
@@ -404,7 +453,7 @@ def get_special_schedule_link(grade):
     if grade:
         grade = int(grade)
 
-    school = "MS" if grade in (7, 8) else "US"
+    school = school_for_grade(grade)
 
     soq = ScheduleOverride.objects.filter(date=timezone.now().astimezone(settings.EST).date(), school=school)
 

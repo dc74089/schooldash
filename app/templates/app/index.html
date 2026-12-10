@@ -233,7 +233,9 @@
       {% endif %}
 
       function all_long_running() {
+          {% if grade != 6 %}
           get_fling()
+          {% endif %}
           get_lunch()
 
           if ({{ canvas_authed | lower }}) {
@@ -532,6 +534,7 @@
                   </div>
                 </div>
               </div>
+              {% if grade != 6 %}
               <div class="accordion-item" id="fling_container">
                 <h2 class="accordion-header" id="headingThree">
                   <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
@@ -546,6 +549,7 @@
                   </div>
                 </div>
               </div>
+              {% endif %}
               <div class="accordion-item" id="lunch_container">
                 <h2 class="accordion-header" id="headingTwo">
                   <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
@@ -750,6 +754,7 @@
             <hr/>
             <h4>Grade</h4>
             <select name="grade" class="form-control custom-select">
+              <option value="6" {% if grade == 6 %}selected{% endif %}>6th Grade</option>
               <option value="7" {% if grade == 7 %}selected{% endif %}>7th Grade</option>
               <option value="8" {% if grade == 8 %}selected{% endif %}>8th Grade</option>
               <option value="9" {% if grade == 9 %}selected{% endif %}>9th Grade</option>
@@ -786,6 +791,7 @@
           <div class="modal-body">
             <h2>What grade are you in?</h2>
             <select name="grade" class="form-control custom-select">
+              <option value="6">6th Grade</option>
               <option value="7">7th Grade</option>
               <option value="8">8th Grade</option>
               <option value="9">9th Grade</option>

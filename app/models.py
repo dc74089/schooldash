@@ -22,6 +22,8 @@ schedules = (
     ("H", "H Schedule"),
     ("ms_exams", "MS Exams"),
     ("us_exams", "US Exams"),
+    ("6th_A", "6th Grade A Schedule"),
+    ("6th_B", "6th Grade B Schedule"),
     ("special", "Other"),
 )
 
@@ -50,7 +52,7 @@ class ScheduleOverride(models.Model):
     date = models.DateField()
     schedule = models.CharField(max_length=20, choices=schedules)
     schedule_link = models.TextField(null=True, blank=True)
-    school = models.CharField(max_length=5, null=False, blank=False, default="MS", choices=(("MS", "Middle School"), ("US", "Upper School")))
+    school = models.CharField(max_length=5, null=False, blank=False, default="MS", choices=(("6", "6th Grade"), ("MS", "Middle School"), ("US", "Upper School")))
 
     class Meta:
         ordering = ['-date']

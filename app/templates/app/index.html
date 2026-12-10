@@ -528,7 +528,9 @@
                         <p>Happy Weekend!</p>
                       {% else %}
                         <p>Not available today...</p>
-                        <p>Check the student hub!</p>
+                        {% if grade > 6 %}
+                          <p>Check the student hub!</p>
+                        {% endif %}
                       {% endif %}
                     {% endif %}
                   </div>

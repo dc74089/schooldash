@@ -340,6 +340,8 @@ def get_bell_schedule(grade):
         today = timezone.now().astimezone(settings.EST).date()
 
         if school == "6":
+            if today.weekday() == 2:
+                return sixth_B
             return sixth_A if today.weekday() < 5 else None
         elif school == "MS":
             if today.weekday() in (0, 1, 4):
@@ -421,6 +423,8 @@ def get_schedule_name(grade):
         today = timezone.now().astimezone(settings.EST).date()
 
         if school == "6":
+            if today.weekday() == 2:
+                return "Schedule B"
             return "Schedule A" if today.weekday() < 5 else None
         elif school == "MS":
             if today.weekday() in (0, 1, 4):
